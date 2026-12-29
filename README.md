@@ -11,7 +11,9 @@
 
 A single-page app that asks plain questions for tax year 2026, fills in the official IRS Form 1040 and the schedules it needs, and estimates state income tax for all 50 states and D.C.
 
-**To use it:** download `Form-1040-2026.html` and open it in a browser. It works offline and sends nothing anywhere.
+## [Open the app](https://singleolives.github.io/1040-Individual-2026-Outline/Form-1040-2026.html)
+
+It runs in your browser, and your answers are not sent anywhere. To use it offline, download `Form-1040-2026.html` and open it.
 
 ## Privacy
 
