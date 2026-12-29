@@ -1,0 +1,9 @@
+# Personal tax data: never commit
+*.pdf
+!src/forms/*.pdf
+*.json
+!test/irs-tables.json
+
+node_modules/
+out/
+.claude/

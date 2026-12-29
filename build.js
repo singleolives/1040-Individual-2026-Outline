@@ -1,0 +1,6 @@
+/* node build.js <path to pdf-lib.min.js> : packs everything into one offline HTML file */
+const fs = require('fs'), path = require('path'), r = f => fs.readFileSync(path.join(__dirname, f), 'utf8'); const forms = {}; for (const f of fs.readdirSync(path.join(__dirname, 'src/forms'))) forms[f.replace('.pdf', '')] = fs.readFileSync(path.join(__dirname, 'src/forms', f)).toString('base64');
+const demo = Object.assign(JSON.parse(JSON.stringify(require('./test/people.js').family, (k, v) => k === 'ssn' ? undefined : v)), { has: { w2: 1, int: 1, adj: 1, cred: 1 } }); const safe = s => s.replace(/<\/script/gi, '<\\/script');
+const parts = { PDFLIB: fs.readFileSync(process.argv[2], 'utf8').replace(/\/\/# sourceMappingURL.*/g, ''), FORMS: 'const FORMS=' + JSON.stringify(forms), ENGINE: r('src/engine.js'), STATES: r('src/states.js'), PDFMAP: r('src/pdfmap.js'), DEMO: 'const DEMO=' + JSON.stringify(demo), APP: r('src/app.js') };
+for (const k of ['ENGINE', 'STATES', 'PDFMAP', 'APP']) new (require('vm').Script)(parts[k], { filename: k }); // stop on a syntax error
+let h = r('src/index.html'); for (const k in parts) h = h.replace('/*' + k + '*/', () => safe(parts[k])); fs.writeFileSync(path.join(__dirname, 'Form-1040-2026.html'), h); console.log((h.length / 1e6).toFixed(1) + ' MB');
