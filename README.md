@@ -1,5 +1,14 @@
 # 1040 Individual 2026 Outline
 
+> [!CAUTION]
+> # ⚠️ DO NOT RELY ON THIS APP TO DO YOUR TAXES
+>
+> ## This app is NOT 100% accurate.
+>
+> ## This app will NOT file your taxes for you.
+>
+> It is only an outline to help you prepare. It can make mistakes, and it does not send anything to the IRS or to any state. You are responsible for your own return: check every number against your tax documents and the official IRS instructions, or have a tax professional do it, and file the return yourself.
+
 A single-page app that asks plain questions for tax year 2026, fills in the official IRS Form 1040 and the schedules it needs, and estimates state income tax for all 50 states and D.C.
 
 **To use it:** download `Form-1040-2026.html` and open it in a browser. It works offline and sends nothing anywhere.
